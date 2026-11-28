@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193932">
+  <meta name="description" content="A voice-first tiffin order book for home kitchens.">
+  <title>DabbaBol · Tiffin order book</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap brand">
+      <span class="brand-icon" aria-hidden="true">DB</span>
+      <span><strong>DabbaBol</strong><small>Tiffin order book</small></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Your kitchen today</h1>
+      <p>Check your tiffin count or update a customer's meals by voice.</p>
+    </div>
+    <div class="workspace">
+      <section class="card assistant" aria-labelledby="assistant-title">
+        <div class="card-heading">
+          <h2 id="assistant-title">Voice order assistant</h2>
+          <label for="language">Speech language
+            <select id="language">
+              <option value="hi-IN">हिन्दी / Hinglish</option>
+              <option value="en-IN">English (India)</option>
+            </select>
+          </label>
+        </div>
+        <div class="voice">
+          <button id="mic" class="mic" type="button"><span aria-hidden="true">●</span> <span lang="hi" id="mic-label">बोलकर बताइए</span></button>
+          <p id="voice-status" role="status">Tap to speak. You can also type below.</p>
+        </div>
+        <div class="conversation" id="log" role="log" aria-label="Conversation">
+          <p class="message assistant-message">Try “Kal Neha ka lunch band, dinner chalu” or ask how many tiffins you need.</p>
+        </div>
+        <div class="choices" id="choices" aria-label="Reply options"></div>
+        <form id="command-form">
+          <label for="command">Type a command</label>
+          <div class="input-row">
+            <input id="command" name="command" placeholder="कल lunch के कितने डब्बे?" required maxlength="200" autocomplete="off">
+            <button type="submit">Send</button>
+          </div>
+        </form>
+        <button id="try-example" class="example" type="button">Try the Neha example</button>
+      </section>
+      <section class="card order-book" aria-labelledby="orders-title">
+        <div class="card-heading">
+          <div><h2 id="orders-title">Order book</h2><p id="order-date"></p></div>
+          <div class="tabs" aria-label="Order date">
+            <button type="button" data-offset="0" aria-pressed="true">Today</button>
+            <button type="button" data-offset="1" aria-pressed="false">Tomorrow</button>
+          </div>
+        </div>
+        <div id="counts" class="counts" aria-live="polite"></div>
+        <ul id="customers" class="customers"></ul>
+      </section>
+    </div>
+    <footer>Demo kitchen · Six sample customers · Orders saved in this browser</footer>
+  </main>
+</body>
+</html>
