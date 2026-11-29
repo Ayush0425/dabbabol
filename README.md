@@ -12,6 +12,8 @@ Open [DabbaBol on localhost](http://localhost:3000). The app opens with six samp
 
 For local development with Node.js 22, use `npm start`. Run the command-flow tests with `npm test`.
 
+The Node server defaults to port 3000. Set the optional `PORT` environment variable before starting Node to use another port. `.env.example` lists the default for reference.
+
 ## Try the demo
 
 1. Select **Tomorrow** to see six lunches and six dinners.
